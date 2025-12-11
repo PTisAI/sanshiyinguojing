@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>三世因果经</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+			font-family: '微软雅黑', serif;
+            background: linear-gradient(135deg, #f8f4e9 0%, #efe7d5 100%);
+            color: #5a3921;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 佛教元素背景 */
+        .buddha-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(211, 189, 156, 0.08) 0.5px, transparent 0.5px),
+                radial-gradient(circle at 90% 80%, rgba(211, 189, 156, 0.08) 0.5px, transparent 0.5px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+        
+        .lotus {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 180px;
+            height: 180px;
+            background-image: 
+                radial-gradient(circle at 70% 70%, rgba(180, 150, 100, 0.1) 8px, transparent 8px),
+                radial-gradient(circle at 30% 30%, rgba(180, 150, 100, 0.1) 6px, transparent 6px);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 253, 245, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 6px 25px rgba(90, 57, 33, 0.12);
+            border: 2px solid #d9c7a1;
+            padding: 22px 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "卍";
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 130px;
+            color: rgba(211, 189, 156, 0.1);
+            z-index: 0;
+            font-weight: 700;
+        }
+        
+        .title {
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title h1 {
+            font-size: 24px;
+            color: #8d5a2d;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.08);
+            font-weight: 700;
+        }
+        
+        .title .divider {
+            height: 2.5px;
+            background: linear-gradient(to right, transparent, #c9a87a, transparent);
+            margin: 10px auto;
+            width: 80%;
+            border-radius: 2px;
+        }
+        
+        .prayer-content {
+            font-size: 16px;
+            line-height: 1.85;
+            text-align: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 1;
+            max-height: 55vh;
+            overflow-y: auto;
+            padding: 10px 6px;
+            font-weight: 600;
+        }
+        
+        .prayer-content p {
+            margin-bottom: 14px;
+            text-indent: 2em;
+            text-align: left;
+        }
+        
+        .prayer-content .verse {
+            font-weight: 700;
+            font-size: 17px;
+            color: #7a5229;
+            text-align: center;
+            margin: 16px 0;
+            text-indent: 0;
+            line-height: 1.95;
+            letter-spacing: 0.5px;
+        }
+        
+        .counter-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            margin-top: 12px;
+        }
+        
+        .counter-display {
+            font-size: 24px;
+            margin-bottom: 18px;
+            background: linear-gradient(to bottom, #e6d7b7, #d9c9a8);
+            padding: 10px 30px;
+            border-radius: 32px;
+            border: 2px solid #c9a87a;
+            color: #5a3921;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.06) inset, 0 3px 8px rgba(255,255,255,0.5);
+            font-weight: 600;
+        }
+        
+        .counter-display span {
+            font-weight: 700;
+            color: #8d5a2d;
+            margin: 0 5px;
+            font-size: 26px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 13px 22px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            //font-family: 'Noto Serif SC', serif;
+			font-family: '微软雅黑', serif;
+            transition: all 0.3s;
+            flex: 1;
+            max-width: 150px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-count {
+            background: linear-gradient(to bottom, #a77c47, #7d532a);
+            color: #fff8e6;
+            border: 2px solid #8d6538;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(to bottom, #f0e5d0, #d4c0a1);
+            color: #5a3921;
+            border: 2px solid #c9a87a;
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        
+        .btn::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.6s;
+            pointer-events: none;
+        }
+        
+        .btn:active::after {
+            transform: translateY(100%) rotate(30deg);
+        }
+        
+        .footer {
+            margin-top: 18px;
+            font-size: 13px;
+            color: #9e8a6f;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+        }
+        
+        /* 滚动条样式 */
+        .prayer-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .prayer-content::-webkit-scrollbar-track {
+            background: rgba(233, 224, 201, 0.5);
+            border-radius: 3px;
+        }
+        
+        .prayer-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #c9a87a, #b08e5c);
+            border-radius: 3px;
+            border: 1px solid #a77c47;
+        }
+        
+        /* 响应式调整 */
+        @media (max-height: 700px) {
+            .prayer-content {
+                font-size: 16px;
+                max-height: 50vh;
+            }
+            
+            .prayer-content .verse {
+                font-size: 16px;
+                margin: 14px 0;
+            }
+            
+            .counter-display {
+                font-size: 22px;
+                padding: 9px 25px;
+                margin-bottom: 16px;
+            }
+            
+            .counter-display span {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 11px 18px;
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            .title h1 {
+                font-size: 22px;
+            }
+            
+            .prayer-content {
+                font-size: 16px;
+                padding: 8px 4px;
+            }
+            
+            .prayer-content .verse {
+                font-size: 16px;
+            }
+            
+            .counter-display {
+                font-size: 22px;
+            }
+            
+            .counter-display span {
+                font-size: 24px;
+            }
+            
+            .buttons {
+                gap: 12px;
+            }
+            
+            .btn {
+                padding: 11px 14px;
+                font-size: 15px;
+                max-width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="buddha-pattern"></div>
+    <div class="lotus"></div>
+    
+    <div class="container">
+        <div class="title">
+            <h1>三世因果经</h1>
+            <div class="divider"></div>
+        </div>
+        
+        <div class="prayer-content">
+         
+            <p>
+		
+尔时，阿难陀尊者，在灵山会上，一千二百五十人俱。阿难顶礼合掌，绕佛三匝，胡跪问讯：“请问本师释迦牟尼佛！南阎浮提，一切众生，末法时至，多生不善。不敬三宝，不重父母，无有三纲，五伦杂乱，贫穷下贱，六根不足，终日杀生害命，富贵贫穷亦不平等，以何果报？望世尊慈悲，愿为弟子一一解说。”
+ </p>
+ <p>
+
+佛告阿难，与诸大弟子言：善哉！善哉！汝今谛听，吾当为汝等分明说之。是故世间，一切男女，贫贱富贵，受苦无穷，享福不尽，皆是前生因果之报。以何所作故？先须孝敬父母，次要敬信三宝，三要戒杀放生，四要吃斋布施，能种后世福田。
+ </p>
+ <p>
+三世因果，诸恶莫作，众善奉行。
+ </p>
+ <p>
+佛说因果偈，云：
+ </p>
+
+<p class="verse">
+
+
+富贵皆由命。前世各修因。<br> 
+有人受持者。世世福禄深。<br>
+
+欲知前世因，今生受者是。<br>
+欲知后世果，今生作者是。<br>
+
+善男信女至诚听，听念三世因果经。<br>
+三世因果非小可，佛言真语实非轻。<br>
+
+今生做官为何因，前世黄金装佛身。<br>
+前世修来今世受，紫袍玉带佛前求。<br>
+
+黄金装佛装自己，衣盖如来盖自身。<br>
+莫说做官皆容易，前世不修何处来。<br>
+
+骑马坐轿为何因，前世修桥铺路人。<br>
+穿绸穿缎为何因，前世施衣济僧人。<br>
+有食有穿为何因，前世茶饭施贫人。<br>
+无食无穿为何因，前世不舍半分文。<br>
+高楼大厦为何因，前世造寺建凉亭。<br>
+福禄俱足为何因，前世施米寺庵门。<br>
+相貌端庄为何因，前世花果供佛前。<br>
+聪明智慧为何因，前世诵经念佛人。<br>
+贤妻美妇为何因，前世佛门多结缘。<br>
+夫妻长寿为何因，前世幢幡供佛前。<br>
+父母双全为何因，前世敬重独孤人。<br>
+无父无母为何因，前世忤逆不孝顺。<br>
+多子多孙为何因，前世开笼放鸟人。<br>
+养子不成为何因，前世皆因溺婴身。<br>
+今生无子为何因，前世填穴覆巢人。<br>
+今生长寿为何因，前世买物放生灵。<br>
+今生短命为何因，前世宰杀众生身。<br>
+今生无妻为何因，前世偷奸谋人妻。<br>
+今生守寡为何因，前世轻贱丈夫身。<br>
+今生奴婢为何因，前世忘恩负义人。<br>
+今生眼明为何因，前世施油点佛灯。<br>
+今生瞎眼为何因，前世指路不分明。<br>
+今生缺口为何因，前世吹灭佛前灯。<br>
+今生聋哑为何因，前世恶口骂双亲。<br>
+今生驼背为何因，前世讥笑拜佛人。<br>
+今生拙手为何因，前世造业害旁人。<br>
+今生曲脚为何因，前世拦路打劫人。<br>
+今生牛马为何因，前世欠钱不还人。<br>
+今生猪狗为何因，前世皆因骗害人。<br>
+今生多病为何因，前世酒肉供佛前。<br>
+今生无病为何因，前世施药救病人。<br>
+今生坐牢为何因，前世作恶害别人。<br>
+今生饿死为何因，前世糟蹋五谷人。<br>
+毒药死者为何因，前世毒物毒众生。<br>
+伶仃孤苦为何因，前世恶心侵算人。<br>
+今生矮小为何因，前世鄙视各佣人。<br>
+今生吐血为何因，前世酒肉念经文。<br>
+今生耳聋为何因，前世闻法不信真。<br>
+今生疯癫为何因，前世买肉供佛前。<br>
+今生臭气为何因，前世污香供佛神。<br>
+今生吊死为何因，前世劫案在山林。<br>
+鳏寡孤独为何因，前世狠心嫉妒人。<br>
+雷打火烧为何因，大秤小斗不公平。<br>
+虎咬蛇伤为何因，前世多结冤仇人。<br>
+万般自作还自受，地狱受苦怨何人。<br>
+莫道因果无人见，远在儿孙近在身。<br>
+不信吃斋多修行，但看眼前受福人。<br>
+前世修来今世受，今世修积后世人。<br>
+有人毁谤因果经，后世堕落失人身。<br>
+有人受持因果经，诸佛菩萨作证明。<br>
+有人书写因果经，世代儿孙家道兴。<br>
+有人顶带因果经，凶灾横祸不临身。<br>
+有人讲说因果经，生生世世得聪明。<br>
+有人高唱因果经，来生为人受恭敬。<br>
+有人印送因果经，富贵荣华报来生。<br>
+有人顶礼因果经，事事件件皆称心。<br>
+有人传道因果经，来生后世智慧兴。<br>
+有人深信因果经，同生西方极乐人。<br>
+若问前世因果事。迦叶布施获金光。<br>
+若问后世因和果。善星谤法地狱因。<br>
+若是因果无处应，目莲救母是何因。<br>
+三世因果说不尽，上天不亏善心人。<br>
+三宝门中福好修。一文喜舍万文收。<br>
+与君寄在坚牢库。世世生生福不休。<br>
+ 	
+
+              
+ 	</div>
+        
+        <div class="counter-section">
+            <div class="counter-display">已念诵: <span id="count">0</span> 遍</div>
+            <div class="buttons">
+                <button class="btn btn-count" id="countBtn">念诵一遍</button>
+                <button class="btn btn-reset" id="resetBtn">重置计数</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            功德无量 · 福慧双增 · 南无阿弥陀佛
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const countDisplay = document.getElementById('count');
+            const countBtn = document.getElementById('countBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            
+            // 从本地存储获取计数或初始化为0
+            let count = parseInt(localStorage.getItem('prayerCount-heart')) || 0;
+            countDisplay.textContent = count;
+            
+            // 增加计数
+            countBtn.addEventListener('click', function() {
+                count++;
+                countDisplay.textContent = count;
+                localStorage.setItem('prayerCount-heart', count);
+                
+                // 添加视觉反馈
+                const counterSpan = countDisplay.querySelector('span');
+                counterSpan.style.transform = 'scale(1.15)';
+                counterSpan.style.color = '#a77c47';
+                setTimeout(() => {
+                    counterSpan.style.transform = 'scale(1)';
+                    counterSpan.style.color = '#8d5a2d';
+                }, 300);
+            });
+            
+            // 重置计数
+            resetBtn.addEventListener('click', function() {
+                if (confirm('确定要重置念诵计数吗？')) {
+                    count = 0;
+                    countDisplay.textContent = count;
+                    localStorage.setItem('prayerCount-heart', count);
+                    
+                    // 添加视觉反馈
+                    const counterSpan = countDisplay.querySelector('span');
+                    counterSpan.style.transform = 'scale(0.85)';
+                    counterSpan.style.color = '#b08e5c';
+                    setTimeout(() => {
+                        counterSpan.style.transform = 'scale(1)';
+                        counterSpan.style.color = '#8d5a2d';
+                    }, 500);
+                }
+            });
+            
+            // 添加触觉反馈（在支持振动的设备上）
+            countBtn.addEventListener('touchstart', function() {
+                if (navigator.vibrate) {
+                    navigator.vibrate(10);
+                }
+            });
+            
+            // 添加键盘支持
+            document.addEventListener('keydown', function(e) {
+                if (e.key === ' ' || e.key === 'Enter') {
+                    countBtn.click();
+                } else if (e.key === 'r' || e.key === 'R') {
+                    resetBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
