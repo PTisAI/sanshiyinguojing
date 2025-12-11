@@ -445,14 +445,14 @@
             const resetBtn = document.getElementById('resetBtn');
             
             // 从本地存储获取计数或初始化为0
-            let count = parseInt(localStorage.getItem('prayerCount-heart')) || 0;
+            let count = parseInt(localStorage.getItem('prayerCount-sanshiyinguojing')) || 0;
             countDisplay.textContent = count;
             
             // 增加计数
             countBtn.addEventListener('click', function() {
                 count++;
                 countDisplay.textContent = count;
-                localStorage.setItem('prayerCount-heart', count);
+                localStorage.setItem('prayerCount-sanshiyinguojing', count);
                 
                 // 添加视觉反馈
                 const counterSpan = countDisplay.querySelector('span');
@@ -469,7 +469,7 @@
                 if (confirm('确定要重置念诵计数吗？')) {
                     count = 0;
                     countDisplay.textContent = count;
-                    localStorage.setItem('prayerCount-heart', count);
+                    localStorage.setItem('prayerCount-sanshiyinguojing', count);
                     
                     // 添加视觉反馈
                     const counterSpan = countDisplay.querySelector('span');
